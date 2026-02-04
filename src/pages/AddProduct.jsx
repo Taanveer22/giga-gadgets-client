@@ -1,19 +1,36 @@
+import toast from "react-hot-toast";
 import useAuth from "../hooks/useAuth";
 
 const AddProduct = () => {
-  const { user } = useAuth();
+  const { user } = useAuth() || {};
 
-  const handleAddProduct = (e) => {
+  const handleAddProduct = async (e) => {
     e.preventDefault();
 
     const name = e.target.name.value;
+    const brand = e.target.brand.value;
     const price = e.target.price.value;
     const image = e.target.image.value;
     const type = e.target.type.value;
-    const email = user.email;
+    const rating = e.target.rating.value;
+    const email = user?.email;
 
-    const info = { name, price, image, type, email };
+    const info = { name, brand, price, image, type, rating, email };
     console.log(info);
+
+    const response = await fetch(`http://localhost:5000/createProduct`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(info),
+    });
+
+    const data = await response.json();
+    // console.log(data);
+    if (data.insertedId) {
+      toast.success("add product successfully");
+    }
   };
 
   return (
@@ -22,12 +39,12 @@ const AddProduct = () => {
         {/* Heading */}
         <div className="mt-5 mb-8">
           <p className="text-center text-3xl font-semibold">
-            <span className="mr-3 text-[#FF497C]">
+            <span className="mr-3 text-[#498fff]">
               <i className="bx bxs-alarm-add"></i>
             </span>
 
             <span>
-              <span className="text-[#FF497C]">{"Update Add "}</span>
+              <span className="text-[#49aaff]">Add </span>
               Your Product
             </span>
           </p>
@@ -116,7 +133,7 @@ const AddProduct = () => {
 
           {/* Submit Button */}
           <input
-            className="px-4 w-full py-2 mt-4 rounded hover:bg-[#ab3154] bg-[#FF497C] duration-200 text-white cursor-pointer font-semibold"
+            className="px-4 w-full py-2 mt-4 rounded hover:bg-[#273c89] bg-[#104a9c] duration-200 text-white cursor-pointer font-semibold"
             type="submit"
             value="Add Product"
           />
