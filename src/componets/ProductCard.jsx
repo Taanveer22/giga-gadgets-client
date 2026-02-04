@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-const ProductCard = ({ item }) => {
+const ProductCard = ({ item, handleDeleteProduct }) => {
   // console.log(item);
   return (
     <div>
@@ -19,7 +19,12 @@ const ProductCard = ({ item }) => {
             >
               Update
             </Link>
-            <button className="btn btn-error">Delete</button>
+            <button
+              onClick={() => handleDeleteProduct(item?._id)}
+              className="btn btn-error"
+            >
+              Delete
+            </button>
           </div>
         </div>
       </div>
