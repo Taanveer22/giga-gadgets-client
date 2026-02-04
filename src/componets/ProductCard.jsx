@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 const ProductCard = ({ item }) => {
-  console.log(item);
+  // console.log(item);
   return (
     <div>
       <div className="card bg-base-300 shadow-sm">

@@ -28,7 +28,7 @@ const AddProduct = () => {
 
     const data = await response.json();
     // console.log(data);
-    if (data.insertedId) {
+    if (data.insertedId || data.success) {
       toast.success("add product successfully");
     }
   };

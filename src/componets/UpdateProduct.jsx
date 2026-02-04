@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
 const UpdateProduct = () => {
   const { id } = useParams();
   // console.log(id);
-  const [oneProduct, setOneProduct] = useState({});
+  const [oneProduct, setOneProduct] = useState(null);
   useEffect(() => {
     const getOneProduct = async () => {
       const response = await fetch(`http://localhost:5000/product/${id}`);
@@ -16,8 +17,33 @@ const UpdateProduct = () => {
   }, [id]);
   // console.log(oneProduct);
 
-  const handleUpdateProduct = (e) => {
+  const handleUpdateProduct = async (e) => {
     e.preventDefault();
+
+    const name = e.target.name.value;
+    const brand = e.target.brand.value;
+    const price = e.target.price.value;
+    const image = e.target.image.value;
+    const type = e.target.type.value;
+    const rating = e.target.rating.value;
+
+    const info = { name, brand, price, image, type, rating };
+    // console.log(info);
+
+    const response = await fetch(`http://localhost:5000/updateProduct/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(info),
+    });
+
+    const data = await response.json();
+    console.log(data);
+    if (data.modifiedCount > 0 || data.success) {
+      console.log("updated");
+      toast.success("product updated successfully");
+    }
   };
   return (
     <div>
@@ -46,7 +72,7 @@ const UpdateProduct = () => {
                   Name
                 </label>
                 <input
-                  value={oneProduct?.name}
+                  defaultValue={oneProduct?.name}
                   className="w-full p-2 border rounded-md focus:outline-[#FF497C]"
                   type="text"
                   placeholder="Name"
@@ -58,7 +84,7 @@ const UpdateProduct = () => {
                   Brand Name
                 </label>
                 <select
-                  value={oneProduct?.brand}
+                  defaultValue={oneProduct?.brand}
                   name="brand"
                   id="brand"
                   className="w-full p-2 border rounded-md focus:outline-[#FF497C]"
@@ -72,9 +98,9 @@ const UpdateProduct = () => {
                   Price
                 </label>
                 <input
-                  value={oneProduct?.price}
+                  defaultValue={oneProduct?.price}
                   className="w-full p-2 border rounded-md focus:outline-[#FF497C]"
-                  type="text"
+                  type="number"
                   placeholder="Enter Price"
                   id="price"
                   name="price"
@@ -87,7 +113,7 @@ const UpdateProduct = () => {
                   Image
                 </label>
                 <input
-                  value={oneProduct?.image}
+                  defaultValue={oneProduct?.image}
                   className="w-full p-2 border rounded-md focus:outline-[#FF497C]"
                   type="text"
                   placeholder="Enter Image URL"
@@ -99,7 +125,7 @@ const UpdateProduct = () => {
                   Type
                 </label>
                 <input
-                  value={oneProduct?.type}
+                  defaultValue={oneProduct?.type}
                   className="w-full p-2 border rounded-md focus:outline-[#FF497C]"
                   type="text"
                   placeholder="Enter type"
@@ -111,7 +137,7 @@ const UpdateProduct = () => {
                   Rating
                 </label>
                 <input
-                  value={oneProduct?.rating}
+                  defaultValue={oneProduct?.rating}
                   className="w-full p-2 border rounded-md focus:outline-[#FF497C]"
                   maxLength={5}
                   max={5}

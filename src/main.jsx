@@ -11,7 +11,12 @@ createRoot(document.getElementById("root")).render(
     {/* Wrap EVERYTHING that needs auth inside the AuthProvider */}
     <AuthContextProvider>
       <RouterProvider router={PublicRoutes} />
-      <Toaster />
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          duration: 2000,
+        }}
+      />
     </AuthContextProvider>
   </StrictMode>,
 );

@@ -4,7 +4,7 @@ import ProductCard from "../componets/ProductCard";
 
 const MyCart = () => {
   const { user } = useAuth() || {};
-  console.log(user?.email);
+  // console.log(user?.email);
   const [products, setProducts] = useState([]);
   useEffect(() => {
     if (!user?.email) return;
@@ -16,7 +16,7 @@ const MyCart = () => {
 
       const data = await response.json();
       setProducts(data);
-      console.log(data);
+      // console.log(data);
     };
     // Execute it
     getProducts();
