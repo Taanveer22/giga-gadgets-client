@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@utility gadgetContainer {
+  @apply mx-auto max-w-7xl px-5 md:px-12 lg:px-20 xl:px-30 2xl:px-40;
+}

@@ -1,0 +1,146 @@
+import heroImg1 from "../assets/Hero/allElectronics.png";
+import heroImg2 from "../assets/Hero/lgFreeze.png";
+import heroImg3 from "../assets/Hero/appleLaptop.png";
+import { EffectFade, Autoplay } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "boxicons/css/boxicons.min.css";
+import "swiper/css";
+import "swiper/css/effect-fade";
+
+const Hero = () => {
+  return (
+    <div className="gadgetContainer lg:h-150 bg-sky-200">
+      <Swiper
+        effect={"fade"}
+        fadeEffect={{ crossFade: true }}
+        slidesPerView={1}
+        spaceBetween={30}
+        centeredSlides={true}
+        autoplay={{
+          delay: 3000,
+          disableOnInteraction: false,
+        }}
+        modules={[Autoplay, EffectFade]}
+        className="mySwiper"
+      >
+        {/* slide 1 */}
+        <SwiperSlide>
+          <div className="md:h-125 h-auto">
+            <div className="h-full flex flex-col md:flex-row justify-between md:gap-2 gap-10 items-center">
+              <div className="flex-1 mt-10 md:mt-0 w-full md:w-auto">
+                <p className="font-semibold text-[#FF497C] mb-3 text-center md:text-left">
+                  <span className="bg-[#FF497C] text-white mr-3 text-xl px-2 py-1 rounded-full">
+                    <i className="bx bxs-hot"></i>
+                  </span>
+                  Top Brands
+                </p>
+
+                <p className="xl:text-[50px] lg:text-[40px] md:text-[32px] text-[30px] font-bold text-center md:text-left">
+                  Discover the Future <br />
+                  of Electronics
+                </p>
+                <p className="font-medium text-black/60 md:text-lg text-center md:text-left">
+                  Stay ahead with the latest tech trends and innovations.
+                </p>
+
+                <div className="flex justify-center md:justify-start">
+                  <button className="bg-[#FF497C] py-2 mt-5 px-3 rounded text-white font-semibold hover:bg-[#ab3154]">
+                    <span className="mr-3">
+                      <i className="bx bx-hive"></i>
+                    </span>
+                    Explore Now
+                  </button>
+                </div>
+              </div>
+
+              {/* right */}
+              <div className="w-full md:max-h-100 h-64 flex-1 mb-10 md:mb-0">
+                <img className="h-full object-cover w-full" src={heroImg1} />
+              </div>
+            </div>
+          </div>
+        </SwiperSlide>
+
+        {/* slide 2 */}
+        <SwiperSlide>
+          <div className="md:h-125 h-auto">
+            <div className="h-full flex flex-col md:flex-row justify-between md:gap-2 gap-10 items-center">
+              <div className="flex-1 mt-10 md:mt-0 w-full md:w-auto">
+                <p className="font-semibold text-[#FF497C] mb-3 text-center md:text-left">
+                  <span className="bg-[#FF497C] text-white mr-3 text-xl px-2 py-1 rounded-full">
+                    <i className="bx bxs-hot"></i>
+                  </span>
+                  Top Brands
+                </p>
+
+                <p className="xl:text-[50px] lg:text-[40px] md:text-[32px] text-[30px] font-bold text-center md:text-left">
+                  Your Trusted Source for <br />
+                  Quality Gadgets
+                </p>
+                <p className="font-medium text-black/60 md:text-lg text-center md:text-left">
+                  Explore a wide range of cutting-edge electronic devices
+                </p>
+
+                <div className="flex justify-center md:justify-start">
+                  <button className="bg-[#FF497C] py-2 mt-5 px-3 rounded text-white font-semibold hover:bg-[#ab3154]">
+                    <span className="mr-3">
+                      <i className="bx bx-hive"></i>
+                    </span>
+                    Explore Now
+                  </button>
+                </div>
+              </div>
+
+              {/* right */}
+              <div className="w-full md:max-h-100 flex-1 mb-10 md:mb-0">
+                <img
+                  className="md:h-full h-64 object-cover w-full"
+                  src={heroImg2}
+                />
+              </div>
+            </div>
+          </div>
+        </SwiperSlide>
+
+        {/* slide 3 */}
+        <SwiperSlide>
+          <div className="md:h-125 h-auto">
+            <div className="h-full flex flex-col md:flex-row justify-between md:gap-2 gap-10 items-center">
+              <div className="flex-1 mt-10 md:mt-0 w-full md:w-auto">
+                <p className="font-semibold text-[#FF497C] mb-3 text-center md:text-left">
+                  <span className="bg-[#FF497C] text-white mr-3 text-xl px-2 py-1 rounded-full">
+                    <i className="bx bxs-hot"></i>
+                  </span>
+                  Top Brands
+                </p>
+
+                <p className="xl:text-[50px] lg:text-[40px] md:text-[32px] text-[30px] font-bold text-center md:text-left">
+                  Shop Smart, Shop <br /> TechWonders
+                </p>
+                <p className="font-medium text-black/60 md:text-lg text-center md:text-left">
+                  Find the perfect tech solutions for your lifestyle.
+                </p>
+
+                <div className="flex justify-center md:justify-start">
+                  <button className="bg-[#FF497C] py-2 mt-5 px-3 rounded text-white font-semibold hover:bg-[#ab3154]">
+                    <span className="mr-3">
+                      <i className="bx bx-hive"></i>
+                    </span>
+                    Explore Now
+                  </button>
+                </div>
+              </div>
+
+              {/* right */}
+              <div className="w-full max-h-100 flex-1 mb-10 md:mb-0">
+                <img className="h-full object-cover w-full" src={heroImg3} />
+              </div>
+            </div>
+          </div>
+        </SwiperSlide>
+      </Swiper>
+    </div>
+  );
+};
+
+export default Hero;
