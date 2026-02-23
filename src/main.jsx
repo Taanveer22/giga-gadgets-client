@@ -14,7 +14,7 @@ createRoot(document.getElementById("root")).render(
       <Toaster
         position="top-center"
         toastOptions={{
-          duration: 2000,
+          duration: 3000,
         }}
       />
     </AuthContextProvider>
